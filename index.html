@@ -1,0 +1,441 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+\'a0 <meta charset="UTF-8">\
+\'a0 <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+\'a0 <title>Mass Hymn Generator</title>\
+\'a0 <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>\
+\'a0 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>\
+\'a0 <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.20.6/babel.min.js"></script>\
+\'a0 <script src="https://cdn.tailwindcss.com"></script>\
+</head>\
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">\
+\'a0 <div id="root"></div>\
+\'a0 <script type="text/babel">\
+\'a0 \'a0 const hymnData = \{\
+\'a0 \'a0 \'a0 Q1: \{\
+\'a0 \'a0 \'a0 \'a0 dates: [45690, 45697, 45704, 45711, 45718, 45721, 45725, 45732, 45739, 45746, 45753, 45760, 45764, 45765, 45766, 45767, 45768, 45774],\
+\'a0 \'a0 \'a0 \'a0 solemnities: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 "Presentation of the Lord", "5th Sun of ODT- Yr C", "6th Sun of ODT- Yr C", "7th Sun of ODT- Yr C",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "8th Sun of ODT- Yr C", "Ash Wednesday", "1st Sunday of Lent", "2nd Sunday of Lent", "3rd Sunday of Lent",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "Laetare Sunday", "5th Sunday of Lent", "PALM SUNDAY", "HOLY THURSDAY", "GOOD FRIDAY", "EASTER VIGIL",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "EASTER SUNDAY", "Easter Monday", "Divine Mercy Sunday"\
+\'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 themes: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 "", "", "The Beatitudes", "Love your enemies!", "Be careful of false masters with logs in their eyes",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "", "The Temptation of Jesus", "", "", "", "", "", "", "", "", "", "", ""\
+\'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 hymns: \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 pre_entrance: ["N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "", "Transfigure us,O Lord", "", "Wonderful, Merciful Saviour", "", "", "BE PRESENT SPIRIT OF THE LORD", "", "", "", "", "SURREXIT CHRISTUS"],\
+\'a0 \'a0 \'a0 \'a0 \'a0 entrance: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Cantico Dell'Angello by Marco Frisina\\n- Come Let us rejoice",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- All the earth proclaim the Lord\\n- Praise to the Lord",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Ho! my comrades\\n- Here we are",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- I will enter His gate arr. by Zitu Benafa\\n- Stand up, Stand up for Jesus",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Glory and praise to Our God (Dan Schutte)\\n-Immortal, invisible, God only wise",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "All you who seek a comfort sure; Blessed Lamb",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "HEAR US, O LORD ; JESUS MY LORD BEHOLD AT LENGTH THAT DAY",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Christ be our light",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "O come and mourn with me a while; God of Mercy",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Come Thou Fount ,Nearer My God to Thee",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Come down Almighty King; All Glory Laud and Honor",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "PRIESTLY PEOPLE; Behold among men; ALL PEOPLE THAT ON EARTH DO DWELL",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "OLD RUGGED CROSS; CROSS OF JESUS; JESUS REMEMBER ME (TAIZE)\\nADORAMUS TE DOMINE (TAIZE)\\nDEAR LORD AND FATHER OF MANKIND",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Ye Son's and Daughters; He is risen",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "At the Lambs high feast we sing",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Christ the Lord is risen today"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 kyrie: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Kyrie (Orbis Factor)", "Lord have mercy (s---lsmd)", "O Lord have mercy (Messe de Saint Boniface)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Oluwa O, Saanu Funwa (msmd lfffm)", "- Mass of the Blessed Sacrament by Albert Gomez",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Lord have mercy (ssdd dtll ldtt ltdd)", "LORD HAVE MERCY (s fm d 2x drmf mrdtd)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Lord have mercy by John Ezomo (mldmr dfldt)", "LORD HAVE MERCY (mmffr mm)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "lord for Thy tender mercy sake", "Kyrie eleison by Peace Agholor (ltdrmfmdtsl)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "s--lsmd slsmr", "KYRIE- (mml ssm-ddrrmml-)", "", "", "mssmrrd",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "LORD HAVE MERCY (s fm d 2x drmf mrdtd)", "EBEALEN MHAN TO HAN MA - sdtlsls",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Kyrie eleison(mml ssm ddr mml)"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 gloria: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Gloria de Lourdes", "Glory to God in the highest (smrd -mdr - mrd)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Glory! Glory! Glory be to God on high (mrd fmr slsfmrd)", "Otiti diri Chineke by Sir Jude Nnam",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Gloria (mfs fmrdrm rdtl)", "NO GLORIA", "NO GLORIA", "NO GLORIA", "NO GLORIA", "NO GLORIA",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "NO GLORIA", "NO GLORIA", "Glory, Glory to God (Sd-rt-s-l\'97dmrd-st-dl-f-s---)", "NO GLORIA",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Glory be to God in the highest (sdrtsl)", "Glory be to God in the highest, Alleluia",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "sssfmrdl by Henry", "Baba wa ebgega", "Ojima"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 offertory: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- It's Payback time\\n- Take my life and let it be", "- Bring them to the Lord\\n- Turn up christians",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Surrender your heart to Jesus by Jude Nnam\\n- Take and sanctify",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Ami Nyekom Obong\\n- Oye by James Varrick Armaah\\n- In thanksgiving and love",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "-Bring them in\\n-Accept Almighty Father", "I surrender all; Glory be to Jesus",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Lord who througout these forty days (ddtd mrrd); Lord accept the gifts we offer",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Let us break bread together at the altar; O God, we give ourselves today (ddtd mrrd)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "WHAT CAN WE BRING TO OFFER; WHAT HAVE WE TO OFFER HIM",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "We nen'uvwe ghogho; What a blessed hope is mine",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Almighty Father take this bread ddtdmrrd; Take my hands and make them as Your own",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "EARTHLY GIFTS; WE CRY HOSANNA LORD",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "FAITH, HOPE, AND LOVE; UBI CARITAS; LORD LET US KNOW YOUR HOLY WAY",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "\'91TWAS ON THAT NIGHT(Tune of when I survey); O Lord, Kumbaya",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "TAKE MY LIFE AND LET IT BE; I surrender all",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "MY LORD HE DIED FOR THE KINGDOM; MUN GODE ALLAH; JESU ONYE MMERI",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Thanksgiving of amazing grace; O yes in the presence of the Lord; Take and sanctify",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Count Your blessing; Bring them to the Lord",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "I believe that Jesus died for me, When I remember that You died for me; Olisa"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 preparation_of_gifts: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Misericordes Sicut Pater", "Man of faith", "Take my hands and make them as your own",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Baba Gbope Wa", "Misericordes sicut Pater", "God Our Father Everlasting",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "We come to Your Feast", "Blessed are You", "We Offer Thee the Holy Mass",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Nara Aja Anyi by Charles Onwubuya", "WE OFFER YOU O FATHER ABOVE",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "What have we to offer Him", "God Our Father Everlasting",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Let us break bread together on our knees", "Man of Faith", "Take Our Bread",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Lord accept the gifts we offer dtlsm flsm", "Ezi Chukwu", ""\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 sanctus: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Sanctus (Missa de Angelis)", "Holy Holy Holy Holy (ssdd dtll)", "Holy Holy Holy Lord God of Host (d-. dsfm drmdrldtd)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Let me hear you say, Hosanna", "(Missa De Angelis)", "Holy! Holy! Holy! (lm ts dl, rdlt)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Schubert Tune/ German Mass", "ddmslls (HOLY HOLY HOLY LORD)", "Holy Holy Holy's the Lord (dd dd dmmr)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Holy! Holy! (dslf mmrrmm)", "Missa De Angelis", "Holy Holy Holy (d.d:t:l:s.s:-)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Holy, Holy, Holy Lord (lm-ts-dl-r-d-lt---)", "", "Santus Libera",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "dmsdtl (By Jude Nnam)", "Holy Holy Holy Lord God of Host (d-. dsfm drmdrldtd)", "Mimo L'Olodumare", ""\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 agnus_dei: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Agnus Dei (Missa de Angelis)", "O Lamb of God (ldtsl)", "Lamb of God (mfrmdrtdltdrs)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Lamb of God by Charles Onwubuya", "(Missa De Angelis)", "Agnus Dei (sssl lllslfsl)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "sfm mfmrdr dsm", "Lamb of God by Peace Agholor (mldt)", "LAMB OF GOD by Liam Lawton (d-rdts mfslfr drms)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "NWATURU CHUKWU", "Agnus Dei- ltdtl drmdrdtl", ".s:l:t:d:-.d|m .r:d .t|l:-)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Lamb of God (mfrm-drtd-ltdrs,-ltdrs,--ltdrd---)", "", "ldtsl mldtsl",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "sfm mfmrdr dsm", "Lamb of God by Charles Onwubuya", "O Mai Sarki", ""\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 communion: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Servant song by Sr Marie Mcgargill\\n- As the deer", "- Here I am Lord\\n- Lord I want to be a Christian",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Be thou my vision\\n- Blest are they by David Haas\\n- O Jesus we adore thee",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- We are one in the Spirit\\n- For we are one\\n- Bofi (come and eat)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "-Guide me O Thou Great Redeemer\\n-I need Thee every hour",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "I am Thine O Lord; NEARER MY GOD TO THEE ; AMAZING GRACE (Negro-Spiritual Flow)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Turn to me; Sweet Sacrament Divine; There is a green hill far away",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Just as I am; JESUS MY LORD TO THEE I CRY", "Man of Sorrow; AMAZING LOVE/ AND CAN IT BE THAT I SHOULD GAIN",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "O listen to a wondrous story; Lord Jesus think on me",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Were you there; O sacred head surrounded; O Jesus we adore Thee",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Thou Hope and Deliverer; FROM SALEM PLAINS ; King of Glory",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Remember Me; EAT THIS BREAD (TAIZE); SWEET SACRAMENT DIVINE",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "His robes for mine; As I look; WHEN I SEE THE BLOOD; How deep the Father's love for us",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Here is hope by Rob Gardner; CHRIST AROSE; Anima Christi sanctifica mea",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Gloria, My Saviour Lives; Jesus lives, Thy terrors now... Guide me O Thou great redeemer",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "We remember how You loved us; JESUS THOU ART COMING (CHB 90, NCHB 200)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "In Christ Alone, Itohan, O bread of Heaven", "What did He do"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 post_communion: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Soul of Jesus, sanctify me", "O sacrament most holy (Tune: O Lord, I am not worthy)", "N/A", "N/A", "N/A",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "- Come Home by Craige Courtney", "N/A", "Behold, I am the Lord", "Soul of Jesus SANCTIFY ME",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Lord for Thy tender mercy sake", "Come find His rest by Dan Forrest", "", "O bread of heaven",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "", "STAY WITH ME (TAIZE)", "Song of Intercession", "Alleluia chorus", "Soul of Jesus", "Regina Coeli"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 recessional: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Now thank we all our God", "I have decided and I've got my mind made up (Medley)", "All of my life",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Shine Jesus shine", "Lead us Heavenly Father, Lead us!", "As I look unto the Cross",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Forty days and forty nights", "Abide with me", "O CROSS OF CHRIST, IMMORTAL TREE",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "As I look unto the Cross", "When I survey", "Ride on in Majesty",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "PANGE LINGUA; TANTUM ERGO SACRAMENTUM", "GRAVE SILENCE", "THINE BE THE GLORY",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "MY LORD HE DIED FOR THE KINGDOM", "ALLELUIA, ALLELUIA, GIVE THANKS TO THE RISEN LORD",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Thank You/ Ope loye o", ""\
+\'a0 \'a0 \'a0 \'a0 \'a0 ]\
+\'a0 \'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \'a0 \},\
+\'a0 \'a0 \'a0 Q2: \{\
+\'a0 \'a0 \'a0 \'a0 dates: [45753, 45760, 45764, 45765, 45766, 45767, 45768, 45774, 45781, 45788, 45795, 45802, 45806, 45809, 45816, 45823, 45830, 45837, 45844, 45851, 45858, 45865],\
+\'a0 \'a0 \'a0 \'a0 solemnities: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 "5th Sunday of Lent", "PALM SUNDAY", "HOLY THURSDAY", "GOOD FRIDAY", "EASTER VIGIL", "EASTER SUNDAY", "Easter Monday", "Divine Mercy Sunday",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "THIRD SUNDAY OF EASTER ( C )", "4th SUNDAY OF EASTER ( C )", "5th SUNDAY OF EASTER ( C )", "6th SUNDAY OF EASTER ( C )", "Ascension of Jesus",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "7th SUNDAY OF EASTER ( C )", "PENTECOST", "THE MOST HOLY TRINITY", "CORPUS CHRISTI", "SS PETER AND PAUL", "14th Sun in Ord Time", "15th Sun in Ord Time",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "16th Sun in Ord Time", "17th Sun in Ord Time"\
+\'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 themes: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 "", "", "", "", "", "", "", "", "", "THE WORD OF THE RISEN LORD GUIDES THE CHRISTIAN COMMUNITY.", "Good Shepherd Sunday",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "The \'a0New Commandment; The New Community of believers; The New World", "", "The Spirit will teach us the full truth", "", "", "", "",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "SENT TO ANNOUNCE PEACE", "God's Law: loving God and neighbour - love in action - justice. God's closeness to humankind.",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "Hospitality, service. Recognizing and welcoming Jesus as our friend.", "Our Father in heaven: praying to God with confidence and trust."\
+\'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 hymns: \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 pre_entrance: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "", "", "", "", "BE PRESENT SPIRIT OF THE LORD", "", "", "", "", "", "", "", "", "O God beyond all praising", "", "", "", "Veni Sancte Spiritus by Taize", "O Lord my heart is not proud", "", "", ""\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 entrance: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Nearer My God to Thee", "Come down Almighty King; \\nAll Glory Laud and Honor", "PRIESTLY PEOPLE; Behold among men; ALL PEOPLE THAT ON EARTH DO DWELL ", "OLD RUGGED CROSS; CROSS OF JESUS; JESUS REMEMBER ME (TAIZE)\\nADORAMUS TE DOMINE (TAIZE)\\nDEAR LORD AND FATHER OF MANKIND\\n",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "", "Ye Son's and Daughters; He is risen", "At the Lambs high feast we sing", "Christ the Lord is risen today", "Cry Out with Joy to God all the Earth; Joyful Joyful", "This is the Day that the Lord has made; BRING, ALL YE DEAR-BOUGHT NATIONS, BRING [All creatures of our God and King] \'a0 \\n",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "COME CHRISTIAN JOIN TO SING, Praise my Soul the king of Heaven", "COME SOUND HIS PRAISE ABROAD; THE DAY OF RESURRECTION(Tune Stand up for Jesus) ", "New Praises be given; All hail, the power of Jesus' name", "Surrexit Christus Alleluia; RESURRECTION SONG (Tune: Joyful Joyful)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "See the Paraclete Descending, COME DOWN, HOLY SPIRIT", "1. HOLY HOLY HOLY \'a02. SING PRAISES TO THE LIVING GOD ", "1. HOLY GOD WE PRAISE YOUR NAME and Immortal invisible God only wise.", "Come let us all unite to sing, Ho My Comrades",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "We shall go up into God's house; Into Your Sanctuary", "Here we are; What a joyful day", "All the earth; Praise to the Lord", "Kaine Kome; O God Thy People Gather"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 kyrie: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Kyrie eleison by Peace Agholor (ltdrmfmdtsl)", "s--lsmd slsmr", "KYRIE- (mml ssm-ddrrmml-)", "", "", "mssmrrd", "LORD HAVE MERCY (s fm d 2x drmf mrdtd)", "EBEALEN MHAN TO HAN MA - sdtlsls",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "mml ssm ddr mml \'a0", "(m-f-rmm)", "sm rmfm", "OROVWORI NARUEDON R'AVWARE", "Victus Eze's Kyrie", "Mass of the Blessed Sacrament by Albert Gomez", "smrmfm", "(lmr-rdrmdtl)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "[Messe de St. Boniface]", "OLUWA SAANU FUNWA O (msmd lfffm)", "KYRIE ELEISON by Taize (ssl ttd rrf, mrd-td)", "", "sfm fs r dr", "Ebealen Toha mhan (ldtd ldt)"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 gloria: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "NO GLORIA", "NO GLORIA", "Glory, Glory to God (Sd-rt-s-l\'97dmrd-st-dl-f-s---)", "NO GLORIA", "Glory be to God in the highest (sdrtsl)", "Glory be to God in the highest, Alleluia",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "sssfmrdl by Henry", "Baba wa ebgega", "rm rd rmfltt Gloria by Jude Nnam", "(dtls tls tlsf)", "[s s l l t., t d]", "OJIMA CH'EYI OJO [Igala] \'a0 ",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "mrdtlrrdtd", "Gloria (mmsfrdtt...)", "Glory to God in the highest (smrd -mdr - mrd)", "ssfmrdl dtdrrd by Henry Nnaji", "GLORY TO GOD (ldrm sfmrml- COVENTRY)", "Otito",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "mrd sfm lsmfmr ", "mrd fmr slsfmrd", "mrdtlrrdtd", "Baba wa ebgega"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 offertory: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Almighty Father take this bread ddtdmrrd; \\nTake my hands and make them as Your own", "EARTHLY GIFTS; \\nWE CRY HOSANNA LORD; ", "FAITH, HOPE, AND LOVE; UBI CARITAS; LORD LET US KNOW YOUR HOLY WAY; \'a0\'91TWAS ON THAT NIGHT(Tune of when I survey); O Lord, Kumbaya", "TAKE MY LIFE AND LET IT BE; I surrender all; ",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "MY LORD HE DIED FOR THE KINGDOM; MUN GODE ALLAH; JESU ONYE MMERI", "Thanksgiving of amazing grace; O yes in the presence of the Lord; Take and sanctify", "Count Your blessing; Bring them to the Lord",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "I believe that Jesus died for me, When I remember that You died for me; Olisa", "COUNT YOUR BLESSINGS ", "Come God's Children let us sing", "Bring them in; bring to the Lord your offering", "How can I repay the Lord; How can I repay Your love",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Alleluia Chimle; Yin Oluwa Okan mi", "We Plough the fields; Almighty Father Take this bread (d m,mrd ffm)", "HE SENDETH THE SUNSHINE AND RAIN/ WHAT A BLESSED HOPE IS MINE ", "MUO NSO GBADATA/ Come Holy Spirit by John Peterson, THANKSGIVING AND LOVE",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "1. GREAT THINGS HAPPEN WHEN GOD MIXES WITH MEN \'a0 \'a02. EARTHLY GIFTS WE OFFER YOU O GOD", "TRUST AND OBEY , Kumbaya ya", "AMI NYEKOM OBONG, IJESU IGHAGA [Benin]", "Hark, tis the Shepherds voice I hear; Bring them to the Lord",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Lord accept the gifts we offer; All that I am, all that I do; Accept Almighty Father", "What can we bring to offer; Bringing in the sheaves", "Godiya (Omachi Michael); Ihem nwere kam ge nye Diwenu"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 preparation_of_gifts: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "WE OFFER YOU O FATHER ABOVE", "What have we to offer Him", "God Our Father Everlasting", "Let us break bread together on our knees", "Man of Faith", "Take Our Bread", "Lord accept the gifts we offer dtlsm flsm", "Ezi Chukwu",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Let all Mortal Flesh", "Stand up my friends,\\n\\nTAKE OUR BREAD", "Tewo gbebowa", "All that I am, all that I do", "LORD LET US KNOW YOUR HOLY WILL ", "Take Our Bread", "God Our Father Everlasting (dm mrd ffm)", "Gift of finest wheat",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Gbogbowa dakun", "Blessed are You Lord", "Let us break bread to together", "Take my hands and make them as Your own", "What have we to offer Him", ""\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 sanctus: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Missa De Angelis", "Holy Holy Holy (d.d:t:l:s.s:-)", "Holy, Holy, Holy Lord (lm-ts-dl-r-d-lt---)", "", "Santus Libera", "dmsdtl (By Jude Nnam)", "Holy Holy Holy Lord God of Host (d-. dsfm drmdrldtd)", "Mimo L'Olodumare",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Missa De Angelis", "HOLY HOLY HOLY - (St. Anne\'92s Mass)", "SANCTUS [sldd mrdm]", "[lm ts dl]", "ssdd dtll ldtt lt", "Missa de angelis", "Sanctus libera", "Mass of the Angels in English",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "ddmslls mrm", "Holy Holy (dslf)", "Missa De Angelis", "ddmslls", "dd dd dmmr", "Mimo Lo LoDumare"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 agnus_dei: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Agnus Dei- ltdtl drmdrdtl", ".s:l:t:d:-.d|m .r:d .t|l:-)", "Lamb of God (mfrm-drtd-ltdrs,-ltdrs,--ltdrd---)", "", "ldtsl mldtsl", "sfm mfmrdr dsm", "Lamb of God by Charles Onwubuya", "O Mai Sarki",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Missa De Angelis", "LAMB OF GOD (m rf m r dm)", "LAMB OF GOD by Liam Lawton (d-rdts mfslfr drms)", "Eyen Erong", "mfrmdrtdltdrs", "Agnus Dei- ltdtl drmdrdtl", "Agnus Dei - Emre Matthew", "Lamb of God by J Reim",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "mrm rm rms mrdr", "Nwaturu Chineke", "Missa De Angelis", "dtls ls fr mfrrm", "mldt by Peace Agholor", "LAMB OF GOD (m rf m r dm)"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 communion: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Were you there; \\nO sacred head surrounded; \\nO Jesus we adore Thee", "Thou Hope and Deliverer; \\nFROM SALEM PLAINS ; \\nKing of Glory", "Remember Me; EAT THIS BREAD (TAIZE); \'a0SWEET SACRAMENT DIVINE", "His robes for mine; As I look; \'a0WHEN I SEE THE BLOOD; How deep the Father's love for us",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Here is hope by Rob Gardner; CHRIST AROSE; Anima Christi sanctifica mea", "Gloria, My Saviour Lives; Jesus lives, Thy terrors now... Guide me O Thou great redeemer", "We remember how You loved us; JESUS THOU ART COMING (CHB 90, NCHB 200)", "In Christ Alone, Itohan, O bread of Heaven",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Jesus lives, thy terrors now. \'a0My God I love You though there were(mssdd'tls smtd'r's)", "SHEPHERD ME O GOD; Marosa; The Lord is my Shephred (CRIMOND);", "This is my body given for your freedom", "LOW IN THE GRAVE HE LAY; A New Commandment; SOUL OF MY SAVIOUR",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Take and Eat by Michael Joncas; WE LONG FOR YOU O LORD...Risen saviour; Wanan Jikin", "Oh Listen to the wondrous story; SOUL OF MY SAVIOUR", "My hope is built on nothing less; Blessed Assurance; WHAT HAPPINESS CAN EQUAL MINE ", "SPIRIT OF GOD, God is a Spirit; Breathe on me breath of God, Come Let's share in the banquet\\n",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "1. MOST ANCIENT OF ALL MYSTERIES 2. FIRMLY I BELIEVE AND TRULY \'a03. Sweet Sacrament Divine", "Panis Angelicus, PRAYER TO JEHOVAH , Eat this Bread", "Ku Tashi, Eten DoGhosa", "Sons of God, hear His holy word; You are mine (David Haas); The Cause of Christ (Kari Jobe)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "For we are one in the love of Christ; God is love, His the care; Whatsoever you do", "I heard the voice of Jesus say; Sitting at the feet of Jesus; Guide me O Thou great..."\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 post_communion: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Come find His rest by Dan Forrest", " ", "O bread of heaven", "", "STAY WITH ME (TAIZE)", "Song of Intercession", "Alleluia chorus", "Soul of Jesus", "", "Regina Coeli, Hail Queen of Heaven, the Ocean Star",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Hail Queen of the Heavens, hail mistress of earth", "As I kneel", "Daily Daily sing... ", "", "Holy Queen, we bend ... ", "", "", "Soul of my savior", "", "come into my heart Lord Jeus", "Into my heart 2x (Come into my heart, Lord Jesus)", ""\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 recessional: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "When I survey", "Ride on in Majesty", "PANGE LINGUA; TANTUM ERGO SACRAMENTUM", "GRAVE SILENCE", "THINE BE THE GLORY", "MY LORD HE DIED FOR THE KINGDOM", "ALLELUIA, ALLELUIA, GIVE THANKS TO THE RISEN LORD", "Thank You/ Ope loye o",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "THE STRIFE IS O\'92ER", "Saviour, like a shepherd lead us", "", "STANDING ON THE PROMISES OF CHRIST MY KING", "HE IS RISEN", "ALLELUIA! SING TO JESUS [SCHB 56]", "ALLELUIA, ALLELUIA, GIVE THANKS TO THE RISEN LORD", "SHINE JESUS SHINE",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "TO GOD BE THE GLORY", "NOW THANK WE ALL OUR GOD", "Faith of Our Fathers", "The Mass is ended, all go in peace", "This little light of mine and All of my life Medley", "O God Our Help in Ages Past", "What a friend we have in Jesus"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ]\
+\'a0 \'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \'a0 \},\
+\'a0 \'a0 \'a0 Q3: \{\
+\'a0 \'a0 \'a0 \'a0 dates: [45844, 45851, 45858, 45865, 45872, 45879, 45886, 45893, 45900, 45907, 45914, 45921, 45928],\
+\'a0 \'a0 \'a0 \'a0 solemnities: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 "14th Sun in Ord Time", "15th Sun in Ord Time", "16th Sun in Ord Time", "17th Sun in Ord Time", "18th Sun in Ord Time", "19th Sun in Ord Time", "20th Sun in Ord Time",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "21st Sun in Ord Time", "22nd Sun in Ord Time", "23rd Sun in Ord Time", "24th Sun in Ord Time", "25th Sun in Ord Time", "26th Sun in Ord Time"\
+\'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 themes: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 "SENT TO ANNOUNCE PEACE", "God's Law: loving God and neighbour - love in action - justice. God's closeness to humankind.", "Hospitality, service. Recognizing and welcoming Jesus as our friend.", "Our Father in heaven: praying to God with confidence and trust.",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "Hoarding up treasure for oneself is madness", "A God who is Faithful to His promises", "Do not be afraid of division caused by the word of God", "A call us to ask what kind of religion we profess", "Take the Last Place! In the Bible, The Kingdome of God is often compared to a banquet",\
+\'a0 \'a0 \'a0 \'a0 \'a0 "IT IS NOT EASY TO FOLLOW CHRIST!", "EXALTATION OF THE CROSS (FEAST)", "HOW TO BE AN ASTUTE STEWARD OF THE GOODS OF THIS WORLD", "GOD, FRIEND OF THE POOR"\
+\'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 hymns: \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 pre_entrance: ["O Lord my heart is not proud", "", "", "", "", "", "", "", "Baba Mimo Ade", "Confitemini Domino", "", "" , ""],\
+\'a0 \'a0 \'a0 \'a0 \'a0 entrance: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "We shall go up into God's house; Into Your Sanctuary", "Here we are; What a joyful day", "All the earth; Praise to the Lord", "Kaine Kome; O God Thy People Gather", "Christ is made the sure foundation; \\nPraise my soul the King of Heaven (CHB 27/ NCHB 319)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Hail to the Lord's anointed (Tune: Stand up, stand up for Jesus) \\nHark my soul how everything (CHB 11/ NCHB 137)", "Come to the Springs of Living Water, \\nCome sound his praise abroad", "Come, let us all unite to sing; I will enter His gate",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "I go enter His court with praise", "Come Thou Almighty King; O praise ye the Lord", "Stand up and bless the Lord, Jesus is God CHB 280 (sd'tls d'mfs sld'd'r'm')", "O Worship the King; Praise the Lord, You heav'ns adore Him", "Kulie/ Into Your Sanctuary"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 kyrie: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "KYRIE ELEISON by Taize (ssl ttd rrf, mrd-td)", "", "sfm fs r dr", "Ebealen Toha mhan (ldtd ldt)", "Kyrie by Albert Gomez (ltdlrdtdl \'a0ldtsl)", "sm--rmfm", "(m-f-rmm)", "LORD HAVE MERCY (s fm d 2x drmf mrdtd)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Jude Nnam simple Kyrie in Idoma", "Mass of Christ the Saviour (mssmrrd) ", "O Lord have mercy on us by Bernadette Marmion", "Kyrie by Enoch Clement (through my faults)", "Obong Tua Nnyin mbom"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 gloria: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "mrd sfm lsmfmr ", "mrd fmr slsfmrd", "mrdtlrrdtd", "Baba wa ebgega", "Missa De Angelis", "sssfmrdl dtdrrd by Henry Nnaji", "(dtls tls tlsf)", "Glory be to God in the highest (sdrtsl)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Otito diri Chineke", "Gloria (mfs fmrdrm rdtl ddfmmr) ", "Glory be to God in the highest; mddldr dmddld", "Glory to God in the highest; smrd mdr mrd", "Otito diri Chineke (ddm dm rdt) "\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 offertory: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Hark, tis the Shepherds voice I hear; Bring them to the Lord", "Lord accept the gifts we offer; All that I am, all that I do; Accept Almighty Father", "What can we bring to offer; Bringing in the sheaves", "Godiya (Omachi Michael); Ihem nwere kam ge nye Diwenu",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "God loves a cheerful giver (CHB 52/ NCHB 110); \\nWe plough the fields (CHB 66/ NCHB 414)", "Count your blessings; \\nMedley- For the fruit of all creation & For the beauty of the earth;", "Come God's Children; O brothers of Christ Jesus come (God Almighty)",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Bring to the Lord your Offerings; What have we to offer Him", "What shall I offer to the Lord; Okaka Imeka (Wetanu onyinye dinma); Yak Ikom Akwa Abasi...Amanam Obong Amanam o", "Surrender Your heart to Jesus, Thanksgiving and Love", "How can I repay the Lord; How can I repay Your love",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "I believe that Jesus died for me, When I remember that You died for me", "Yamba Yamba Yahweh; Oye; Yungba K'aiye ko yemi"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 preparation_of_gifts: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Blessed are You Lord", "Let us break bread to together", "Take my hands and make them as Your own", "What have we to offer Him", "Blessed are you", "In the Lord I'll be ever thankful", "We offer Thee the holy Mass", "We come to Your Feast",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Baba Gbope wa", "Misericordias domini \'a0& MISERICORDES SICUT PATER", "Receive Our Gifts (Emmanuel Atuanya)", "We place upon Thy table Lord [Tune: Give me Thy Grace, light up my soul] \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0\\n", "We offer You, O Father above"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 sanctus: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Missa De Angelis", "ddmslls", "dd dd dmmr", "Mimo Lo LoDumare", "Missa De Angelis", "drm, sld m.rr", "d dsfm drmdrldtd", "ds drs fmrddmr",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "O Mai Sarki", "Holy Holy Holy (Mass of St Jude) by Jude Nnam; dmsd' tl", "Hosanna Eh", "Holy Holy Holy; lm ts dl", "Holy Holy (dslf mm rr mm)"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 agnus_dei: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Missa De Angelis", "dtls ls fr mfrrm", "mldt by Peace Agholor", "LAMB OF GOD (m rf m r dm)", "Missa de Europa: mmrr ml ll ss f m", "sfm mfmrdr dsm", "mrm rddrmfrdt",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "sdddrmrdtl t,tdd,sltd dmrdtl", "Agnus Dei; ltdtl drmdrdtl", "Lamb of God by Charles Onwubuya; mrm rm rmsmrdr", "(O Lamb of God who takes away the sins of the world) sdddrmrdtl ttd", "Eyen Erong"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 communion: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Sons of God, hear His holy word; You are mine (David Haas); The Cause of Christ (Kari Jobe)", "For we are one in the love of Christ; God is love, His the care; Whatsoever you do", "I heard the voice of Jesus say; Sitting at the feet of Jesus; JESUS, THOU ART COMING ", "Bata Diwenu; Prayer is the Soul's sincere desire; Christ is my rock; ",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Turn your eyes upon Jesus; \\nBe Thou my vision; \\nSeek ye first the Kingdom of God", "Come and be filled; \\nDo you know my Jesus; \\nO Sacrament Most Holy (CHB 102/ NCHB 293)", "On Christ the Solid Rock I stand; Once more my soul; Love Divine, all loves excelling; ",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "What happiness can equal mine\\n I come to Thee once more my Lord; \\nIn Christ Alone", "Bofi; Huean Jesu; Said the Lord", "When peace like a river; I need Thee every hour", "Jesus keep me near the cross, Are you washed, ", "Saviour Blessed Saviour; Amazing Grace; Take and Eat",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Chi Obioma; There's not a fried like the lowly Jesus (CHB 380) This is my body given for your freedom; "\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 post_communion: ["", "", "Into my heart 2x (Come into my heart, Lord Jesus)", "", "", "", "", "", "", "Behold I am the Lord by James Varrick", "God so loved the world", "", ""],\
+\'a0 \'a0 \'a0 \'a0 \'a0 recessional: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "The Mass is ended, all go in peace", "This little light of mine and All of my life Medley", "O God Our Help in Ages Past", "What a friend we have in Jesus", "Lead us Heavenly Father, lead us (NCHB 211)", "Faith of our Fathers (CHB 226/ NCHB 90)", "Fight the good fight",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Sent forth by God's blessings", "Ose O Jesu; Thank you", "I have decided to follow Jesus & I've got my mind made up", "Go out to the whole world, proclaim the good news", "Keep step with the Master", "O sing praises"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ]\
+\'a0 \'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \'a0 \},\
+\'a0 \'a0 \'a0 Q4: \{\
+\'a0 \'a0 \'a0 \'a0 dates: [45935, 45942, 45949, 45956, 45963, 45970, 45977, 45984, 45991],\
+\'a0 \'a0 \'a0 \'a0 solemnities: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 "27th Sun in Ord Time", "28th Sun in Ord Time", "29th Sun in Ord Time", "30th Sun in Ord Time", "ALL SOULS DAY", "(FEAST) Dedication of the Lateran Basilica", "33rd Sun in Ord Time", "CHRIST THE KING", "ADVENT- SUNDAY 1"\
+\'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 themes: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 "A faith that works miracles", "The One who heals lepers is amongst us", "(Mission Sunday) It is difficult at times to hold on to one's faith", "Before God, we all stand empty-handed", "", "", "", "Courage! Raise your head/ The second coming / God's triumph / Christ's overcoming of evil. \'a0The Day of the Lord. \'a0 Revelation. \'a0Prediction of the destruction of the temple.", "A King who condemns no one"\
+\'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 hymns: \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 pre_entrance: [" ", "https://youtu.be/5HWHndii2cc?si=bLsZy-AurtQwlg1z", "", "Ekene Maria", "", "", "Christ be Our Light", "", ""],\
+\'a0 \'a0 \'a0 \'a0 \'a0 entrance: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Laudate Domino; All people that on earth", "Come Sound; Here we are", "This is the Day by Daniel Ato; The Church's One Foundation", "Kanyi je nulo Chukwu", "Help, Lord, the souls that thou hast made, Fade Fade", "I rejoiced (Bernadette Farrell); We shall go up", "Rejoice, the Lord is King! Your Lord and King adore;", "ALL HAIL THE POWER OF JESUS' NAME; Come down Almmighty King; O worship the King"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 kyrie: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "sfm fsr (Kyrie by Marco Frisina)", "Lord have mercy by John Ezomo (mldmr dfldt)", "Lord have mercy; s lsmd s lsmr s mrmdf m fmrd", "OROVWORI NARUEDON R'AVWARE", "Taize's Kyrie (ssl ttd rrf mrd_td)", "", "", "KYRIE (lmr-rdrmdtl)"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 gloria: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Gloria (mmsfrdtt...)", "Glory to God (Coventry) ld,rm", "Holy Holy is the Lord;ss ll t t d", "mrdtlrrdtd", "Orbis Facto", "", "", "d;d-t-l---:t:t-.ltd"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 offertory: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Stand up my friends; Kumbaya", "When I consider the wonders of my being; Thanksgiving of amazing grace", " ", "HE SENDETH THE SUNSHINE AND RAIN/ WHAT A BLESSED HOPE IS MINE", "Mhan khuem'Osenobla; Lord let us know", "We gather together", "", "WE CRY HOSANNA", "Olugbala, Jesu Christi"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 preparation_of_gifts: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "God Our Father Everlasting", "All that I am; Blessed are You Lord God of all creation", "Take my life and let it be", "Take our bread", "Let all mortal flesh", "", "", "Blessed are You, Lord God of all creation"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 sanctus: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "ssdd dtll ldtt lt", "dd dd dmmr", "sldd mrdm", "Mimo Lo LoDumare", "mmr, mmr", "", "", "d-s-dr-s-fmrddmr--"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 agnus_dei: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Agnus Dei- ltdtl drmdrdtl", "Lamb of God;ldtsl", "Lamb of God sfm mfmrdr dsm", "Nwatulu Chukwu (Lamb of God in Ukwuani) by Rwnick", "Agnus Dei (Dona Eis Requiem)", "", "", ""\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 communion: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Guide me O Thou great Redeemer;Just as I am without one plea; \'a0Do not be afraid by Marilla Ness https://youtu.be/iXnD1jELtl8?si=8_z5pmV-GnLQSAyv", "Keep in mind; Jesus for me", "Servant Song, Here I am Lord; Turn my heart O Lord by Lynn DeSahzo (Negro feel) https://youtu.be/_QhJKj4e8o4?si=UIKhSyyU379E_WlH;", "Jesus my Lord my God my all; Jesus my Lord to Thee I cry",\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "Keep in mind; If we eat of the Lord; And can it be that I should gain (ddrm)", "", "We long for You, Oh Lord; O Jesus Christ remember;", "King of glory, king of peace; Hail Redeemer, King divine!"\
+\'a0 \'a0 \'a0 \'a0 \'a0 ],\
+\'a0 \'a0 \'a0 \'a0 \'a0 post_communion: ["", "Soul of Jesus", "", "", "", "", "", ""],\
+\'a0 \'a0 \'a0 \'a0 \'a0 recessional: [\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 "We walk by faith and not by sight", "Great is Thy Faithfulness", "God's Spirit is in my heart", "The mass is ended", "Abide with me", "", "", "CROWN HIM WITH MANY CROWNS "\
+\'a0 \'a0 \'a0 \'a0 \'a0 ]\
+\'a0 \'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \};\
+\
+\'a0 \'a0 function App() \{\
+\'a0 \'a0 \'a0 const [massDate, setMassDate] = React.useState('');\
+\'a0 \'a0 \'a0 const [theme, setTheme] = React.useState('');\
+\'a0 \'a0 \'a0 const [hymns, setHymns] = React.useState(null);\
+\'a0 \'a0 \'a0 const [error, setError] = React.useState('');\
+\
+\'a0 \'a0 \'a0 const convertToExcelSerialDate = (dateStr) => \{\
+\'a0 \'a0 \'a0 \'a0 try \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 const date = new Date(dateStr);\
+\'a0 \'a0 \'a0 \'a0 \'a0 const excelEpoch = new Date(1899, 11, 30);\
+\'a0 \'a0 \'a0 \'a0 \'a0 const diffTime = date - excelEpoch;\
+\'a0 \'a0 \'a0 \'a0 \'a0 const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));\
+\'a0 \'a0 \'a0 \'a0 \'a0 return diffDays;\
+\'a0 \'a0 \'a0 \'a0 \} catch (e) \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 return null;\
+\'a0 \'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \'a0 \};\
+\
+\'a0 \'a0 \'a0 const findHymns = () => \{\
+\'a0 \'a0 \'a0 \'a0 setError('');\
+\'a0 \'a0 \'a0 \'a0 setHymns(null);\
+\'a0 \'a0 \'a0 \'a0 const serialDate = convertToExcelSerialDate(massDate);\
+\'a0 \'a0 \'a0 \'a0 let found = false;\
+\
+\'a0 \'a0 \'a0 \'a0 const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];\
+\'a0 \'a0 \'a0 \'a0 for (let q of quarters) \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 const data = hymnData[q];\
+\'a0 \'a0 \'a0 \'a0 \'a0 for (let i = 0; i < data.dates.length; i++) \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 if (serialDate === data.dates[i] || (theme && data.themes[i].toLowerCase().includes(theme.toLowerCase()))) \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 setHymns(\{\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 solemnity: data.solemnities[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 pre_entrance: data.hymns.pre_entrance[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 entrance: data.hymns.entrance[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 kyrie: data.hymns.kyrie[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 gloria: data.hymns.gloria[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 offertory: data.hymns.offertory[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 preparation_of_gifts: data.hymns.preparation_of_gifts[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 sanctus: data.hymns.sanctus[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 agnus_dei: data.hymns.agnus_dei[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 communion: data.hymns.communion[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 post_communion: data.hymns.post_communion[i],\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 recessional: data.hymns.recessional[i]\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \});\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 found = true;\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 break;\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \'a0 \'a0 \'a0 if (found) break;\
+\'a0 \'a0 \'a0 \'a0 \}\
+\
+\'a0 \'a0 \'a0 \'a0 if (!found) \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 setError('No matching hymns found for the provided date or theme.');\
+\'a0 \'a0 \'a0 \'a0 \}\
+\'a0 \'a0 \'a0 \};\
+\
+\'a0 \'a0 \'a0 return (\
+\'a0 \'a0 \'a0 \'a0 <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-md">\
+\'a0 \'a0 \'a0 \'a0 \'a0 <h1 className="text-2xl font-bold text-center mb-6">Mass Hymn Generator</h1>\
+\'a0 \'a0 \'a0 \'a0 \'a0 <div className="mb-4">\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <label className="block text-gray-700 font-semibold mb-2">Mass Date (e.g., 2025-02-02)</label>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <input\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 type="date"\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 value=\{massDate\}\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 onChange=\{(e) => setMassDate(e.target.value)\}\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 />\
+\'a0 \'a0 \'a0 \'a0 \'a0 </div>\
+\'a0 \'a0 \'a0 \'a0 \'a0 <div className="mb-4">\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <label className="block text-gray-700 font-semibold mb-2">Theme or Readings (optional)</label>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <input\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 type="text"\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 value=\{theme\}\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 onChange=\{(e) => setTheme(e.target.value)\}\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 placeholder="e.g., The Beatitudes"\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 />\
+\'a0 \'a0 \'a0 \'a0 \'a0 </div>\
+\'a0 \'a0 \'a0 \'a0 \'a0 <button\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 onClick=\{findHymns\}\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 className="w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600 transition"\
+\'a0 \'a0 \'a0 \'a0 \'a0 >\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 Generate Hymns\
+\'a0 \'a0 \'a0 \'a0 \'a0 </button>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \{error && <p className="mt-4 text-red-500">\{error\}</p>\}\
+\'a0 \'a0 \'a0 \'a0 \'a0 \{hymns && (\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div className="mt-6">\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <h2 className="text-xl font-semibold">Hymns for \{hymns.solemnity\}</h2>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div className="mt-4 space-y-4">\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \{Object.entries(hymns).map(([key, value]) => \{\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 if (key === 'solemnity' || !value || value === 'N/A' || value === '') return null;\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 return (\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <div key=\{key\}>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <h3 className="text-lg font-medium capitalize">\{key.replace(/_/g, ' ')\}</h3>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 <p className="text-gray-700 whitespace-pre-line">\{value\}</p>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 );\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \})\}\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\
+\'a0 \'a0 \'a0 \'a0 \'a0 \'a0 </div>\
+\'a0 \'a0 \'a0 \'a0 \'a0 )\}\
+\'a0 \'a0 \'a0 \'a0 </div>\
+\'a0 \'a0 \'a0 );\
+\'a0 \'a0 \}\
+\
+\'a0 \'a0 ReactDOM.render(<App />, document.getElementById('root'));\
+\'a0 </script>\
+</body>\
+</html>}
